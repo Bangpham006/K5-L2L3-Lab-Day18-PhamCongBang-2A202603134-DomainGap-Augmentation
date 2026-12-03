@@ -1,0 +1,90 @@
+{
+  "name": "exp6_unfreeze_iter1200_640",
+  "protocol": 2,
+  "seed": 0,
+  "config": {
+    "note": "Kết hợp FDA + paste từ exp5 với tỉ lệ thật cao hơn (real=4, synth=250), mở khóa backbone (freeze=0), tăng imgsz=640 và iterations=1200 để model hội tụ tốt trên vật thể nhỏ.",
+    "real": 4,
+    "synth": {
+      "count": 250
+    },
+    "augment": {
+      "fliplr": 0.5,
+      "scale": 0.25,
+      "hsv_v": 0.2,
+      "mosaic": 0.5
+    },
+    "offline": {
+      "copies": 1,
+      "apply_to": "synth",
+      "style": "fda",
+      "paste_car": 2,
+      "paste_person": 2
+    },
+    "iterations": 1200,
+    "imgsz": 640,
+    "freeze": 0
+  },
+  "train_images": {
+    "real": 120,
+    "synth": 250,
+    "augmented": 250
+  },
+  "device": "0",
+  "train_seconds": 224,
+  "labels": "348b55664fd7",
+  "metrics": {
+    "test_real": {
+      "person": {
+        "support": 27,
+        "tp": 11,
+        "fp": 3,
+        "ap50": 55.7,
+        "recall": 40.7,
+        "precision": 78.6
+      },
+      "car": {
+        "support": 106,
+        "tp": 63,
+        "fp": 11,
+        "ap50": 67.9,
+        "recall": 59.4,
+        "precision": 85.1
+      },
+      "all": {
+        "support": 133,
+        "tp": 74,
+        "fp": 14,
+        "ap50": 61.8,
+        "recall": 55.6,
+        "precision": 84.1
+      }
+    },
+    "test_synth": {
+      "person": {
+        "support": 26,
+        "tp": 24,
+        "fp": 0,
+        "ap50": 99.4,
+        "recall": 92.3,
+        "precision": 100.0
+      },
+      "car": {
+        "support": 22,
+        "tp": 22,
+        "fp": 3,
+        "ap50": 100.0,
+        "recall": 100.0,
+        "precision": 88.0
+      },
+      "all": {
+        "support": 48,
+        "tp": 46,
+        "fp": 3,
+        "ap50": 99.7,
+        "recall": 95.8,
+        "precision": 93.9
+      }
+    }
+  }
+}

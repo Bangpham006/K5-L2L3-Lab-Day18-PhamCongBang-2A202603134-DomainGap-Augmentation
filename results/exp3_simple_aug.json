@@ -1,0 +1,84 @@
+{
+  "name": "exp3_simple_aug",
+  "protocol": 2,
+  "seed": 0,
+  "config": {
+    "note": "Giữ cấu hình tốt nhất exp1_mix200 và thêm augmentation đơn giản lúc train (fliplr, scale, hsv_s, hsv_v) để tăng đa dạng góc nhìn và ánh sáng.",
+    "real": 2,
+    "synth": {
+      "count": 200
+    },
+    "augment": {
+      "fliplr": 0.5,
+      "scale": 0.3,
+      "hsv_s": 0.3,
+      "hsv_v": 0.3
+    },
+    "offline": {},
+    "iterations": 400,
+    "imgsz": 480,
+    "freeze": 10
+  },
+  "train_images": {
+    "real": 60,
+    "synth": 200,
+    "augmented": 0
+  },
+  "device": "0",
+  "train_seconds": 103,
+  "labels": "348b55664fd7",
+  "metrics": {
+    "test_real": {
+      "person": {
+        "support": 27,
+        "tp": 11,
+        "fp": 10,
+        "ap50": 42.3,
+        "recall": 40.7,
+        "precision": 52.4
+      },
+      "car": {
+        "support": 106,
+        "tp": 61,
+        "fp": 13,
+        "ap50": 66.9,
+        "recall": 57.5,
+        "precision": 82.4
+      },
+      "all": {
+        "support": 133,
+        "tp": 72,
+        "fp": 23,
+        "ap50": 54.6,
+        "recall": 54.1,
+        "precision": 75.8
+      }
+    },
+    "test_synth": {
+      "person": {
+        "support": 26,
+        "tp": 26,
+        "fp": 2,
+        "ap50": 99.9,
+        "recall": 100.0,
+        "precision": 92.9
+      },
+      "car": {
+        "support": 22,
+        "tp": 22,
+        "fp": 1,
+        "ap50": 100.0,
+        "recall": 100.0,
+        "precision": 95.7
+      },
+      "all": {
+        "support": 48,
+        "tp": 48,
+        "fp": 3,
+        "ap50": 100.0,
+        "recall": 100.0,
+        "precision": 94.1
+      }
+    }
+  }
+}

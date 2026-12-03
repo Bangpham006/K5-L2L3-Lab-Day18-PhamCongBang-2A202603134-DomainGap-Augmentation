@@ -1,0 +1,21 @@
+{
+  "note": "Tăng tỉ lệ ảnh thật (real=6, synth=120) và áp dụng offline FDA + paste_car/paste_person lên cả ảnh thật lẫn synthetic (apply_to=all, copies=1), chạy 1600 bước với imgsz=640, freeze=0 để tăng recall vật thể nhỏ và người trên nền đường thật.",
+  "real": 6,
+  "synth": {"count": 120},
+  "augment": {
+    "fliplr": 0.5,
+    "scale": 0.25,
+    "hsv_v": 0.2,
+    "mosaic": 0.5
+  },
+  "offline": {
+    "copies": 1,
+    "apply_to": "all",
+    "style": "fda",
+    "paste_car": 2,
+    "paste_person": 2
+  },
+  "iterations": 1600,
+  "imgsz": 640,
+  "freeze": 0
+}

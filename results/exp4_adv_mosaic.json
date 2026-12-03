@@ -1,0 +1,86 @@
+{
+  "name": "exp4_adv_mosaic",
+  "protocol": 2,
+  "seed": 0,
+  "config": {
+    "note": "Từ exp3_simple_aug, bật thêm augmentation nâng cao ghép ảnh (mosaic=0.8, mixup=0.1) để tăng khả năng phát hiện vật thể nhỏ và bị che khuất.",
+    "real": 2,
+    "synth": {
+      "count": 200
+    },
+    "augment": {
+      "fliplr": 0.5,
+      "scale": 0.3,
+      "hsv_s": 0.3,
+      "hsv_v": 0.3,
+      "mosaic": 0.8,
+      "mixup": 0.1
+    },
+    "offline": {},
+    "iterations": 400,
+    "imgsz": 480,
+    "freeze": 10
+  },
+  "train_images": {
+    "real": 60,
+    "synth": 200,
+    "augmented": 0
+  },
+  "device": "0",
+  "train_seconds": 103,
+  "labels": "348b55664fd7",
+  "metrics": {
+    "test_real": {
+      "person": {
+        "support": 27,
+        "tp": 10,
+        "fp": 6,
+        "ap50": 48.0,
+        "recall": 37.0,
+        "precision": 62.5
+      },
+      "car": {
+        "support": 106,
+        "tp": 61,
+        "fp": 15,
+        "ap50": 69.3,
+        "recall": 57.5,
+        "precision": 80.3
+      },
+      "all": {
+        "support": 133,
+        "tp": 71,
+        "fp": 21,
+        "ap50": 58.6,
+        "recall": 53.4,
+        "precision": 77.2
+      }
+    },
+    "test_synth": {
+      "person": {
+        "support": 26,
+        "tp": 24,
+        "fp": 1,
+        "ap50": 99.7,
+        "recall": 92.3,
+        "precision": 96.0
+      },
+      "car": {
+        "support": 22,
+        "tp": 22,
+        "fp": 0,
+        "ap50": 100.0,
+        "recall": 100.0,
+        "precision": 100.0
+      },
+      "all": {
+        "support": 48,
+        "tp": 46,
+        "fp": 1,
+        "ap50": 99.8,
+        "recall": 95.8,
+        "precision": 97.9
+      }
+    }
+  }
+}

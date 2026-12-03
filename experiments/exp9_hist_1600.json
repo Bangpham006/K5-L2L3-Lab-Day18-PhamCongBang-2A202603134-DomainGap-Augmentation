@@ -1,0 +1,21 @@
+{
+  "note": "Từ exp6 (61.8), đổi style từ FDA sang histogram matching (hist) để đồng bộ phân bố màu thực tế, giảm dán vật thể (paste_car=1, paste_person=1) cho tự nhiên hơn, tăng real=5, synth=200, iterations=1600.",
+  "real": 5,
+  "synth": {"count": 200},
+  "augment": {
+    "fliplr": 0.5,
+    "scale": 0.25,
+    "hsv_v": 0.2,
+    "mosaic": 0.5
+  },
+  "offline": {
+    "copies": 1,
+    "apply_to": "synth",
+    "style": "hist",
+    "paste_car": 1,
+    "paste_person": 1
+  },
+  "iterations": 1600,
+  "imgsz": 640,
+  "freeze": 0
+}

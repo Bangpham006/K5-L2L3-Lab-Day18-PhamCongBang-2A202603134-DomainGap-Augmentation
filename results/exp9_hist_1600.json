@@ -1,0 +1,90 @@
+{
+  "name": "exp9_hist_1600",
+  "protocol": 2,
+  "seed": 0,
+  "config": {
+    "note": "Từ exp6 (61.8), đổi style từ FDA sang histogram matching (hist) để đồng bộ phân bố màu thực tế, giảm dán vật thể (paste_car=1, paste_person=1) cho tự nhiên hơn, tăng real=5, synth=200, iterations=1600.",
+    "real": 5,
+    "synth": {
+      "count": 200
+    },
+    "augment": {
+      "fliplr": 0.5,
+      "scale": 0.25,
+      "hsv_v": 0.2,
+      "mosaic": 0.5
+    },
+    "offline": {
+      "copies": 1,
+      "apply_to": "synth",
+      "style": "hist",
+      "paste_car": 1,
+      "paste_person": 1
+    },
+    "iterations": 1600,
+    "imgsz": 640,
+    "freeze": 0
+  },
+  "train_images": {
+    "real": 150,
+    "synth": 200,
+    "augmented": 200
+  },
+  "device": "0",
+  "train_seconds": 317,
+  "labels": "348b55664fd7",
+  "metrics": {
+    "test_real": {
+      "person": {
+        "support": 27,
+        "tp": 10,
+        "fp": 5,
+        "ap50": 46.3,
+        "recall": 37.0,
+        "precision": 66.7
+      },
+      "car": {
+        "support": 106,
+        "tp": 62,
+        "fp": 11,
+        "ap50": 68.8,
+        "recall": 58.5,
+        "precision": 84.9
+      },
+      "all": {
+        "support": 133,
+        "tp": 72,
+        "fp": 16,
+        "ap50": 57.5,
+        "recall": 54.1,
+        "precision": 81.8
+      }
+    },
+    "test_synth": {
+      "person": {
+        "support": 26,
+        "tp": 24,
+        "fp": 0,
+        "ap50": 96.2,
+        "recall": 92.3,
+        "precision": 100.0
+      },
+      "car": {
+        "support": 22,
+        "tp": 21,
+        "fp": 2,
+        "ap50": 99.5,
+        "recall": 95.5,
+        "precision": 91.3
+      },
+      "all": {
+        "support": 48,
+        "tp": 45,
+        "fp": 2,
+        "ap50": 97.8,
+        "recall": 93.8,
+        "precision": 95.7
+      }
+    }
+  }
+}

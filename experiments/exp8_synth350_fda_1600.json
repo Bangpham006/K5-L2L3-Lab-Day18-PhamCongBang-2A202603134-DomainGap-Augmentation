@@ -1,0 +1,21 @@
+{
+  "note": "Từ exp6 (61.8), giữ apply_to=synth (FDA + tăng paste_person=3), tăng synth lên 350 với real=3 để tăng đa dạng lớp person, tăng iterations=1600 (imgsz=640, freeze=0) để hội tụ.",
+  "real": 3,
+  "synth": {"count": 350},
+  "augment": {
+    "fliplr": 0.5,
+    "scale": 0.25,
+    "hsv_v": 0.2,
+    "mosaic": 0.5
+  },
+  "offline": {
+    "copies": 1,
+    "apply_to": "synth",
+    "style": "fda",
+    "paste_car": 1,
+    "paste_person": 3
+  },
+  "iterations": 1600,
+  "imgsz": 640,
+  "freeze": 0
+}

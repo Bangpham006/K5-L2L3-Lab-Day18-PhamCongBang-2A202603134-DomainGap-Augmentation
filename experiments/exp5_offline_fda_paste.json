@@ -1,0 +1,16 @@
+{
+  "note": "Thử augmentation nâng cao offline: đổi phong cách ảnh synthetic theo real_train bằng FDA và dán thêm car/person từ simulator (copies=1, apply_to=synth).",
+  "real": 2,
+  "synth": {"count": 200},
+  "augment": {"fliplr": 0.5},
+  "offline": {
+    "copies": 1,
+    "apply_to": "synth",
+    "style": "fda",
+    "paste_car": 2,
+    "paste_person": 2
+  },
+  "iterations": 400,
+  "imgsz": 480,
+  "freeze": 10
+}

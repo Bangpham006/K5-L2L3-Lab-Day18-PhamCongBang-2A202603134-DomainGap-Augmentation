@@ -1,0 +1,17 @@
+{
+  "note": "Từ exp3_simple_aug, bật thêm augmentation nâng cao ghép ảnh (mosaic=0.8, mixup=0.1) để tăng khả năng phát hiện vật thể nhỏ và bị che khuất.",
+  "real": 2,
+  "synth": {"count": 200},
+  "augment": {
+    "fliplr": 0.5,
+    "scale": 0.3,
+    "hsv_s": 0.3,
+    "hsv_v": 0.3,
+    "mosaic": 0.8,
+    "mixup": 0.1
+  },
+  "offline": {},
+  "iterations": 400,
+  "imgsz": 480,
+  "freeze": 10
+}

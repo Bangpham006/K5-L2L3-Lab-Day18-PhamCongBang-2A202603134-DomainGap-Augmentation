@@ -1,0 +1,90 @@
+{
+  "name": "exp7_real6_all_fda_paste_1600",
+  "protocol": 2,
+  "seed": 0,
+  "config": {
+    "note": "Tăng tỉ lệ ảnh thật (real=6, synth=120) và áp dụng offline FDA + paste_car/paste_person lên cả ảnh thật lẫn synthetic (apply_to=all, copies=1), chạy 1600 bước với imgsz=640, freeze=0 để tăng recall vật thể nhỏ và người trên nền đường thật.",
+    "real": 6,
+    "synth": {
+      "count": 120
+    },
+    "augment": {
+      "fliplr": 0.5,
+      "scale": 0.25,
+      "hsv_v": 0.2,
+      "mosaic": 0.5
+    },
+    "offline": {
+      "copies": 1,
+      "apply_to": "all",
+      "style": "fda",
+      "paste_car": 2,
+      "paste_person": 2
+    },
+    "iterations": 1600,
+    "imgsz": 640,
+    "freeze": 0
+  },
+  "train_images": {
+    "real": 180,
+    "synth": 120,
+    "augmented": 150
+  },
+  "device": "0",
+  "train_seconds": 277,
+  "labels": "348b55664fd7",
+  "metrics": {
+    "test_real": {
+      "person": {
+        "support": 27,
+        "tp": 7,
+        "fp": 4,
+        "ap50": 42.4,
+        "recall": 25.9,
+        "precision": 63.6
+      },
+      "car": {
+        "support": 106,
+        "tp": 66,
+        "fp": 14,
+        "ap50": 70.8,
+        "recall": 62.3,
+        "precision": 82.5
+      },
+      "all": {
+        "support": 133,
+        "tp": 73,
+        "fp": 18,
+        "ap50": 56.6,
+        "recall": 54.9,
+        "precision": 80.2
+      }
+    },
+    "test_synth": {
+      "person": {
+        "support": 26,
+        "tp": 25,
+        "fp": 1,
+        "ap50": 99.4,
+        "recall": 96.2,
+        "precision": 96.2
+      },
+      "car": {
+        "support": 22,
+        "tp": 21,
+        "fp": 2,
+        "ap50": 98.9,
+        "recall": 95.5,
+        "precision": 91.3
+      },
+      "all": {
+        "support": 48,
+        "tp": 46,
+        "fp": 3,
+        "ap50": 99.2,
+        "recall": 95.8,
+        "precision": 93.9
+      }
+    }
+  }
+}

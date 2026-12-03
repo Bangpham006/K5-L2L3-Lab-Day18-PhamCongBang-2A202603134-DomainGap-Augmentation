@@ -1,0 +1,10 @@
+{
+  "note": "Trộn 60 lượt ảnh thật (real=2) với 200 ảnh synthetic ngẫu nhiên để xem có cải thiện AP50 lớp person và tổng thể so với real_only không.",
+  "real": 2,
+  "synth": {"count": 200},
+  "augment": {},
+  "offline": {},
+  "iterations": 400,
+  "imgsz": 480,
+  "freeze": 10
+}
